@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-title-en="Free Freelancer Hourly Rate &amp; Quote Calculator (EN/KR) | RUN.THIS.PLACE" data-title-kr="무료 프리랜서 시급·견적 계산기 (한/영) | RUN.THIS.PLACE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Freelancer Hourly Rate &amp; Quote Calculator (EN/KR) | RUN.THIS.PLACE</title>
+  <meta name="description" content="Free local-first freelancer rate calculator: hourly rate, day rate, salary-to-rate, platform fee gross-up, rush fee and 3-tier project quotes. English &amp; Korean.">
+  <meta name="theme-color" content="#FAFAFA">
+  <script src="../assets/js/lang-boot.js"></script>
+  <link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://runthisplace.xyz/"><span>RUN<span class="dot">.</span>THIS<span class="dot">.</span>PLACE</span></a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to light mode"><span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-text">Light</span></button>
+        <div class="lang-toggle" role="group" aria-label="Language switcher" data-aria-en="Language switcher" data-aria-kr="언어 전환">
+          <button type="button" class="lang-btn is-active" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="kr">KR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="container container-wide-tool">
+    <section class="tool-page-head tool-head-compact">
+      <div class="tool-head-top">
+        <div>
+          <div class="tool-page-nav"><a href="https://runthisplace.xyz/code/#tools" data-i18n="back_all_tools">← All Tools</a><a href="../invoice/index.html" data-i18n="goto_invoice_gen">Invoice Generator →</a></div>
+          <p class="eyebrow" id="rt-eyebrow">TOOL-02 · FREE · 100% LOCAL</p>
+          <h1 id="rt-page-title">Freelancer Rate &amp; Quote Calculator</h1>
+          <p id="rt-page-desc">Reverse-engineer your real hourly rate, platform fee gross-up, rush fee, 3-tier project quotes, or convert your hourly rate into a true employee salary equivalent.</p>
+        </div>
+        <div class="tool-head-actions">
+          <span id="rt-saved-badge" class="saved-badge">Saved locally</span>
+          <button type="button" id="btn-reset-rate" class="btn btn-outline btn-sm">Reset Sample</button>
+          <button type="button" id="btn-copy-summary-top" class="btn btn-red btn-sm">Copy Quote Summary</button>
+        </div>
+      </div>
+
+      <div class="mobile-view-tabs" role="tablist">
+        <button type="button" class="mobile-tab-btn is-active" data-rt-mobile="edit" id="rt-tab-edit">Inputs</button>
+        <button type="button" class="mobile-tab-btn" data-rt-mobile="result" id="rt-tab-result">Results &amp; Quotes</button>
+      </div>
+    </section>
+
+    <section class="tool-workspace tool-workspace-wide" id="rt-workspace">
+      <!-- LEFT: INPUTS -->
+      <div class="panel tool-form-col">
+        <div class="rate-mode-switch" role="tablist">
+          <button type="button" class="rate-mode-btn is-active" data-calc-mode="target" id="btn-mode-target">Target Income → Rate</button>
+          <button type="button" class="rate-mode-btn" data-calc-mode="salary" id="btn-mode-salary">Hourly Rate → Salary</button>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="panel-title" id="rt-s1-title">01 · Currency &amp; Income Target</h2>
+          <div class="field">
+            <label for="currency" id="lbl-currency">Currency (36)</label>
+            <select id="currency"></select>
+          </div>
+
+          <div id="block-target-inputs">
+            <div class="form-grid-2">
+              <div class="field"><label for="netIncome" id="lbl-net-income">Annual Net Income Goal</label><input id="netIncome" type="number" min="0" step="any"></div>
+              <div class="field"><label for="profitMargin" id="lbl-profit-margin">Profit Margin / Growth (%)</label><input id="profitMargin" type="number" min="0" max="80" step="any"></div>
+            </div>
+            <div class="field" style="margin-top:8px;">
+              <label for="taxRate" id="lbl-tax-rate">Effective Tax Reserve (%)</label>
+              <input id="taxRate" type="number" min="0" max="80" step="any">
+            </div>
+          </div>
+
+          <div id="block-salary-inputs" hidden>
+            <div class="form-grid-2">
+              <div class="field"><label for="currentHourly" id="lbl-current-hourly">Current Hourly Rate</label><input id="currentHourly" type="number" min="0" step="any"></div>
+              <div class="field"><label for="taxRateSalary" id="lbl-tax-rate-sal">Tax Reserve (%)</label><input id="taxRateSalary" type="number" min="0" max="80" step="any"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="panel-title" id="rt-s2-title">02 · Monthly Overhead &amp; Time</h2>
+          <div class="field">
+            <label for="fixedMonthly" id="lbl-fixed-monthly">Monthly Fixed Costs</label>
+            <input id="fixedMonthly" type="number" min="0" step="any">
+          </div>
+          <details class="rate-details" id="cost-breakdown-details">
+            <summary id="lbl-cost-details">Itemize monthly overhead (auto-sums)</summary>
+            <div class="form-grid-2">
+              <div class="field"><label for="costRent" id="lbl-cost-rent">Office / Workspace</label><input id="costRent" type="number" min="0" step="any" placeholder="0"></div>
+              <div class="field"><label for="costSoftware" id="lbl-cost-soft">Software / Tools</label><input id="costSoftware" type="number" min="0" step="any" placeholder="0"></div>
+              <div class="field"><label for="costEquip" id="lbl-cost-equip">Hardware / Internet</label><input id="costEquip" type="number" min="0" step="any" placeholder="0"></div>
+              <div class="field"><label for="costHealth" id="lbl-cost-health">Health / Pension / Other</label><input id="costHealth" type="number" min="0" step="any" placeholder="0"></div>
+            </div>
+          </details>
+
+          <div class="form-grid-2" style="margin-top:12px;">
+            <div class="field"><label for="totalHrsWeek" id="lbl-total-hrs">Total Work Hrs / Week</label><input id="totalHrsWeek" type="number" min="5" max="80" step="any"></div>
+            <div class="field">
+              <label for="utilPct" id="lbl-util-pct">Billable Utilization (%)</label>
+              <div class="rate-slider-row">
+                <input id="utilPct" type="range" min="30" max="90" step="2.5">
+                <span class="rate-slider-badge" id="util-badge">62.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid-3" style="margin-top:10px;">
+            <div class="field"><label for="vacDays" id="lbl-vac-days">Vacation Days</label><input id="vacDays" type="number" min="0" max="120" step="1"></div>
+            <div class="field"><label for="sickDays" id="lbl-sick-days">Sick Days</label><input id="sickDays" type="number" min="0" max="60" step="1"></div>
+            <div class="field"><label for="holDays" id="lbl-hol-days">Public Holidays</label><input id="holDays" type="number" min="0" max="40" step="1"></div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2 class="panel-title" id="rt-s3-title">03 · Platform Fee &amp; Project Quote</h2>
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="platformPreset" id="lbl-platform">Platform / Marketplace Fee</label>
+              <select id="platformPreset">
+                <option value="0">Direct Client (0%)</option>
+                <option value="10">Upwork Avg (10%)</option>
+                <option value="15">Upwork Max (15%)</option>
+                <option value="20">Fiverr (20%)</option>
+                <option value="custom">Custom % (Kmong, Soomgo…)</option>
+              </select>
+            </div>
+            <div class="field" id="wrap-custom-fee" hidden>
+              <label for="customFeePct" id="lbl-custom-fee">Custom Fee (%)</label>
+              <input id="customFeePct" type="number" min="0" max="50" step="any">
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:10px;">
+            <div class="field"><label for="projHours" id="lbl-proj-hrs">Estimated Project Hours</label><input id="projHours" type="number" min="1" step="any"></div>
+            <div class="field"><label for="buffer" id="lbl-buffer">Revision / Scope Buffer (%)</label><input id="buffer" type="number" min="0" max="100" step="any"></div>
+          </div>
+
+          <div class="field" style="margin-top:10px;">
+            <label id="lbl-rush">Timeline Urgency (Rush Fee)</label>
+            <div class="rate-pill-group">
+              <button type="button" class="rate-pill-btn is-active" data-rush="0" id="rush-0">Standard (0%)</button>
+              <button type="button" class="rate-pill-btn" data-rush="25" id="rush-25">Urgent (+25%)</button>
+              <button type="button" class="rate-pill-btn" data-rush="50" id="rush-50">Rush (+50%)</button>
+            </div>
+          </div>
+
+          <div class="local-note" id="rt-local-note" style="margin-top:14px;">100% local: calculations stay in your browser only. Nothing is sent to any server.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: STICKY DASHBOARD -->
+      <div class="tool-preview-col tool-preview-sticky">
+        <div class="rate-dash-stack">
+
+          <!-- HERO CARD -->
+          <div class="rate-hero-v2">
+            <div class="rate-hero-top">
+              <div>
+                <span class="rate-hero-eyebrow" id="lbl-hero-eyebrow">Recommended Project Quote</span>
+                <strong class="rate-hero-amount" id="r-hero-val">$0.00</strong>
+                <small class="rate-hero-meta" id="r-hero-meta"></small>
+              </div>
+            </div>
+            <div class="rate-hero-badges" id="r-hero-badges"></div>
+            <div class="rate-hero-actions">
+              <button type="button" id="btn-send-quote" class="btn btn-red btn-sm">Open in Quote Generator →</button>
+              <button type="button" id="btn-send-invoice" class="btn btn-outline btn-sm">Open as Invoice →</button>
+              <button type="button" id="btn-copy-summary" class="btn btn-outline btn-sm">Copy Summary</button>
+            </div>
+          </div>
+
+          <!-- 4 KPI STRIP -->
+          <div class="rate-kpi-4">
+            <div class="rate-kpi-card"><span id="lbl-k1">Target Hourly Rate</span><strong id="r-k1">$0.00</strong><small id="sub-k1"></small></div>
+            <div class="rate-kpi-card"><span id="lbl-k2">Floor / Min Rate</span><strong id="r-k2">$0.00</strong><small id="sub-k2"></small></div>
+            <div class="rate-kpi-card"><span id="lbl-k3">Day Rate (8h)</span><strong id="r-k3">$0.00</strong><small id="sub-k3"></small></div>
+            <div class="rate-kpi-card"><span id="lbl-k4">Effective Project / hr</span><strong id="r-k4">$0.00</strong><small id="sub-k4"></small></div>
+          </div>
+
+          <!-- SALARY VS 2,080h MYTH CARD (visible in Salary Mode, or optional toggle) -->
+          <div class="rate-card" id="card-salary-myth" hidden>
+            <div class="rate-card-head">
+              <h2 id="lbl-myth-title">Real Salary Equivalent vs. Naive 2,080h Myth</h2>
+            </div>
+            <div class="rate-myth-grid">
+              <div class="rate-myth-box is-real">
+                <span id="lbl-myth-real">Real Pre-Tax Salary Equivalent</span>
+                <strong id="r-myth-real">$0</strong>
+                <small id="sub-myth-real"></small>
+              </div>
+              <div class="rate-myth-box">
+                <span id="lbl-myth-naive">Naive Formula (Hourly × 2,080h)</span>
+                <strong id="r-myth-naive">$0</strong>
+                <small id="sub-myth-naive"></small>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-TIER PACKAGE & S/M/L/XL QUOTES -->
+          <div class="rate-card">
+            <div class="rate-card-head">
+              <h2 id="lbl-pkg-title">Client-Ready Pricing Options</h2>
+              <div class="rate-subtabs" role="tablist">
+                <button type="button" class="rate-subtab is-active" data-pkg-tab="tiers" id="tab-pkg-tiers">3-Tier Proposal</button>
+                <button type="button" class="rate-subtab" data-pkg-tab="sizes" id="tab-pkg-sizes">S / M / L / XL</button>
+              </div>
+            </div>
+
+            <div class="rate-tier-grid" id="view-pkg-tiers">
+              <div class="rate-tier-card">
+                <div>
+                  <span class="rate-tier-tag" id="t-basic-tag">Basic · Essential (0.8×)</span>
+                  <div class="rate-tier-price" id="t-basic-price">$0</div>
+                  <p class="rate-tier-desc" id="t-basic-desc">Core deliverable only, 1 revision round, standard timeline.</p>
+                </div>
+                <button type="button" class="btn btn-outline rate-tier-btn" data-tier-send="basic" id="btn-tier-basic">Use in Quote →</button>
+              </div>
+              <div class="rate-tier-card is-featured">
+                <div>
+                  <span class="rate-tier-tag" id="t-std-tag">Standard · Recommended (1.0×)</span>
+                  <div class="rate-tier-price" id="t-std-price">$0</div>
+                  <p class="rate-tier-desc" id="t-std-desc">Full scope + revision buffer, documentation &amp; handoff.</p>
+                </div>
+                <button type="button" class="btn btn-red rate-tier-btn" data-tier-send="standard" id="btn-tier-std">Use in Quote →</button>
+              </div>
+              <div class="rate-tier-card">
+                <div>
+                  <span class="rate-tier-tag" id="t-pro-tag">Pro · Priority + Support (1.35×)</span>
+                  <div class="rate-tier-price" id="t-pro-price">$0</div>
+                  <p class="rate-tier-desc" id="t-pro-desc">Priority turnaround, extra polish, 30-day post-launch support.</p>
+                </div>
+                <button type="button" class="btn btn-outline rate-tier-btn" data-tier-send="pro" id="btn-tier-pro">Use in Quote →</button>
+              </div>
+            </div>
+
+            <div class="rate-size-grid" id="view-pkg-sizes" hidden>
+              <div class="rate-size-card"><span id="sz-s-lbl">Small · ~16h</span><strong id="sz-s-val">$0</strong><small id="sz-s-sub">2–3 days</small></div>
+              <div class="rate-size-card"><span id="sz-m-lbl">Medium · ~40h</span><strong id="sz-m-val">$0</strong><small id="sz-m-sub">1–2 weeks</small></div>
+              <div class="rate-size-card"><span id="sz-l-lbl">Large · ~80h</span><strong id="sz-l-val">$0</strong><small id="sz-l-sub">3–4 weeks</small></div>
+              <div class="rate-size-card"><span id="sz-xl-lbl">XL · ~160h</span><strong id="sz-xl-val">$0</strong><small id="sz-xl-sub">6–8 weeks</small></div>
+            </div>
+          </div>
+
+          <!-- ANNUAL REVENUE & BREAKDOWN -->
+          <div class="rate-card">
+            <div class="rate-card-head">
+              <h2 id="lbl-annual-title">Annual Capacity &amp; Revenue Breakdown</h2>
+            </div>
+            <div class="rate-summary-grid">
+              <div class="rate-summary-item"><span id="lbl-sum-gross-yr">Gross / Year</span><strong id="r-annual-gross">$0</strong></div>
+              <div class="rate-summary-item"><span id="lbl-sum-gross-mo">Gross / Month</span><strong id="r-monthly-gross">$0</strong></div>
+              <div class="rate-summary-item"><span id="lbl-sum-hrs-yr">Billable Hrs / Yr</span><strong id="r-annual-hrs">0h</strong></div>
+              <div class="rate-summary-item"><span id="lbl-sum-days-yr">Working Days / Yr</span><strong id="r-work-days">0d</strong></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-row"><div class="bar-label"><span id="lbl-net">Net Take-Home</span><span id="val-net">$0</span></div><div class="bar-track"><div id="bar-net" class="bar-fill is-ok" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span id="lbl-profit">Profit / Growth Buffer</span><span id="val-profit">$0</span></div><div class="bar-track"><div id="bar-profit" class="bar-fill is-profit" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span id="lbl-fix">Annual Fixed Costs</span><span id="val-fix">$0</span></div><div class="bar-track"><div id="bar-fix" class="bar-fill is-muted" style="width:0%"></div></div></div>
+              <div class="bar-row"><div class="bar-label"><span id="lbl-tax">Tax Reserve</span><span id="val-tax">$0</span></div><div class="bar-track"><div id="bar-tax" class="bar-fill" style="width:0%"></div></div></div>
+              <div class="bar-row" id="row-bar-fee" hidden><div class="bar-label"><span id="lbl-fee">Platform Fee Gross-Up</span><span id="val-fee">$0</span></div><div class="bar-track"><div id="bar-fee" class="bar-fill is-fee" style="width:0%"></div></div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 RUN.THIS.PLACE · <a href="../LICENSE" style="color:inherit;text-decoration:underline;">MIT License</a></span>
+        <span><a href="https://runthisplace.xyz/code/" style="color:inherit;text-decoration:underline;">runthisplace.xyz/code/</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/rate.js"></script>
+
+</body>
+</html>
